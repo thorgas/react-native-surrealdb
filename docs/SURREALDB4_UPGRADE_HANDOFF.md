@@ -82,11 +82,32 @@ Trimming its hard-coded optional features (lindera, egg, observability) saved on
 - Emulator `SurrealDB4_API36` (6 GB RAM): 13/13 tests in 3 suites; 2 suites hit the 60 s
   Metro launch timeout on the loaded host.
 
+## Device verification (2026-11-29)
+
+- `3489f73`: restored the podspec native fetch hook (`ubrn build --and-generate`
+  had dropped it) plus a guard test.
+- `a0536dc`: `prepare-ios-release-artifacts.sh` strips `__LLVM,__bitcode` with
+  rustup `llvm-tools` `llvm-objcopy`. Xcode 27 ld silently skips objects with
+  Rust 1.96 (LLVM 22) bitcode, leaving UniFFI symbols undefined on device.
+- `32b0362`: `migrate_3x::store_path` trims trailing slashes. YouMotion's
+  `surrealkv://.../youmotion-surrealdb/` failed with "Invalid argument (os error 22)"
+  while moving the 3.x store aside.
+- Pixel 6a: data from the alpha.1 build (SurrealDB 3.2.1) survived an update
+  install. YouMotion harness suites pass one at a time: check-in.repository,
+  database-migration.runner, archive-restore, check-in-history.store,
+  history-filter, belief-system. data-safety-controls "shows the localized export
+  success notice" fails (mocked repository, no baseline). Multi-suite runs fail
+  to relaunch the app.
+- YouMotion 1.0.7 testing builds submitted to TestFlight and Play internal
+  (Android arm64 only).
+- CI on `32b0362`: all checks green.
+
 ## Open items
 
-1. YouMotion Android build and its UI harness suites (needs its E2E build setup).
-2. Merge PR #22 with rebase; then cut a release so the native archives exist on
+1. Merge PR #22 with rebase; then cut a release so the native archives exist on
    GitHub Releases before anyone installs the new tarball.
+2. Full-ABI Android build for a public YouMotion release.
+3. Verify 1.0.6 -> 1.0.7 migration on an iPhone (TestFlight).
 
 ## Commands
 
