@@ -57,6 +57,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --dir release \
             --pattern "*.tgz" \
+            --pattern "*.tar.gz" \
             --pattern "SHA256SUMS"
       - name: Verify release asset and channel
         env:
