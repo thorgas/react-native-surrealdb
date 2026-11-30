@@ -102,12 +102,27 @@ Trimming its hard-coded optional features (lindera, egg, observability) saved on
   (Android arm64 only).
 - CI on `32b0362`: all checks green.
 
+## Release (2026-11-30)
+
+- PR #22 merged with rebase. Tag `0.1.0-alpha.14.haus.20261116.1` built by
+  "Build release candidate"; the GitHub prerelease holds the tgz, native iOS and
+  Android archives and SHA256SUMS. CI-built archive hashes differ from the local
+  build; use the release tgz, whose `native-artifacts.json` matches them.
+- PR #23: iOS release job timeout 60 -> 120 min (the build finished at 60 and
+  was cancelled). PR #24: publish job downloads the native archives so
+  `sha256sum --check` passes.
+- npm publish fails with ENEEDAUTH: npm trusted publishing (or an
+  `NPM_TOKEN` on the `npm-production` environment) is not configured. npm still
+  has only 0.1.0-alpha.1.
+- YouMotion PR #40 vendors the release tgz; both native downloads verified
+  from the public release.
+
 ## Open items
 
-1. Merge PR #22 with rebase; then cut a release so the native archives exist on
-   GitHub Releases before anyone installs the new tarball.
+1. Configure npm trusted publishing for `publish-npm.yml`, then rerun it
+   (`release_tag=0.1.0-alpha.14.haus.20261116.1`, `dist_tag=next`).
 2. Full-ABI Android build for a public YouMotion release.
-3. Verify 1.0.6 -> 1.0.7 migration on an iPhone (TestFlight).
+3. Verify 1.0.6 -> 1.0.7 migration on an iPhone (TestFlight) and the Pixel.
 
 ## Commands
 
