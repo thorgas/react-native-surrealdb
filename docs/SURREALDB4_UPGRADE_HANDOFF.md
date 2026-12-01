@@ -117,6 +117,14 @@ Trimming its hard-coded optional features (lindera, egg, observability) saved on
 - YouMotion PR #40 vendors the release tgz; both native downloads verified
   from the public release.
 
+## Release alpha.15 (2026-12-01)
+
+- Alpha.14 archives were built without `migrate-from-3x`; 3.x stores failed on
+  `connect()`. `release-candidate.yml` now wraps `ubrn:android` and `ubrn:ios`
+  in `scripts/with-migrate-from-3x.sh`, so every release binary includes the
+  migration (+~8 MiB per platform; Android 32.66 MiB vs 40 MiB budget).
+  Tag `0.1.0-alpha.15.haus.20261201.1`; GitHub release only, no npm publish.
+
 ## Open items
 
 1. Configure npm trusted publishing for `publish-npm.yml`, then rerun it

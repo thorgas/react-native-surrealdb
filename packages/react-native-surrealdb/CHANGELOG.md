@@ -1,5 +1,9 @@
 ## Unreleased
 
+## 0.1.0-alpha.15.haus.20261201.1
+
+- **Release binaries now include `migrate-from-3x`.** The **Build release candidate** workflow builds the iOS and Android native archives with the feature (about +8 MiB per platform), so 3.x SurrealKV stores migrate on first `connect()`. Alpha.14 shipped without it and fails on 3.x stores. No JavaScript or ABI change; embedded SurrealDB stays 4.0.1.
+
 - **Packaging:** the npm tarball no longer contains native binaries (was about
   261 MB, now under 1 MB). `pod install` and the Android Gradle build download
   them from the version's GitHub release and verify the SHA-256 pinned in
@@ -9,7 +13,7 @@
 - **Breaking native runtime:** embedded SurrealDB is now `4.0.1` (was `3.2.4`).
   Rebuild the native libraries.
 - SurrealDB 4 refuses to open SurrealKV stores written by 3.x. The opt-in
-  `migrate-from-3x` Rust feature (about +8 MiB native; build with
+  `migrate-from-3x` Rust feature (about +8 MiB native; included in release binaries from alpha.15, or build with
   `scripts/with-migrate-from-3x.sh`) migrates such a store on the first `connect`:
   it exports every database with a bundled 3.2.4 engine, imports it into a new
   4.x store at the same path, checks row counts and removes the old copy. An

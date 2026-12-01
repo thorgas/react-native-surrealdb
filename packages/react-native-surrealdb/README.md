@@ -124,8 +124,9 @@ to such a directory fails with a `Database` error that mentions
 
 Migration support bundles a copy of the SurrealDB 3.2.4 engine (the "3.x
 reader") that is used only to export old stores. It adds roughly 8 MiB to the
-native library, so the prebuilt binaries leave it out. Apps that shipped 3.x
-stores rebuild the native libraries with it:
+native library per platform. Release binaries (0.1.0-alpha.15 and later) include
+it, so no rebuild is needed. Local or custom builds leave it out by default; to
+include it, rebuild the native libraries with it:
 
 ```sh
 cd packages/react-native-surrealdb
