@@ -69,7 +69,9 @@ jobs:
       - run: sdkmanager "ndk;27.1.12297006"
       - run: cargo install cargo-ndk --version 4.1.2 --locked
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter react-native-surrealdb run ubrn:android
+      # Release binaries include the opt-in `migrate-from-3x` feature (about +8 MiB per
+      # platform) so apps with SurrealDB 3.x SurrealKV stores migrate on first connect.
+      - run: bash packages/react-native-surrealdb/scripts/with-migrate-from-3x.sh pnpm --filter react-native-surrealdb run ubrn:android
       - run: pnpm --filter react-native-surrealdb run release:strip:android
       - uses: actions/upload-artifact@v6
         with:
@@ -97,7 +99,8 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
           targets: aarch64-apple-ios,aarch64-apple-ios-sim
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter react-native-surrealdb run ubrn:ios
+      # See the Android job: release binaries include `migrate-from-3x`.
+      - run: bash packages/react-native-surrealdb/scripts/with-migrate-from-3x.sh pnpm --filter react-native-surrealdb run ubrn:ios
       - run: pnpm --filter react-native-surrealdb run release:strip:ios
       - uses: actions/upload-artifact@v6
         with:
