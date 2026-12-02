@@ -122,7 +122,7 @@ Trimming its hard-coded optional features (lindera, egg, observability) saved on
 - Alpha.14 archives were built without `migrate-from-3x`; 3.x stores failed on
   `connect()`. `release-candidate.yml` now wraps `ubrn:android` and `ubrn:ios`
   in `scripts/with-migrate-from-3x.sh`, so every release binary includes the
-  migration (+~8 MiB per platform; Android 32.66 MiB vs 40 MiB budget).
+  migration (+~8 MiB per platform; Android arm64 lib 44.04 MiB measured on alpha.16 vs a 48 MiB budget).
   Tag `0.1.0-alpha.15...` never published (iOS job hit the 120 min limit with the 3.x reader); `0.1.0-alpha.16.haus.20261202.1` is the release (iOS job limit 240 min). GitHub release only, no npm publish.
 
 ## Open items

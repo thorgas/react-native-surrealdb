@@ -333,8 +333,9 @@ budget in `size-budget.json` is a hard ceiling for the candidate-minus-baseline
 delta. Re-measure and review the stock baseline whenever RNTA or React Native is
 upgraded. CI uploads the report even when the budget fails.
 
-The report also lists every packaged native library. Both the app increment and
-combined SurrealDB `.so` files have a 28 MiB ceiling, with the exact 2026-07-13
+The report also lists every packaged native library. The app increment has a 40 MiB
+ceiling and the combined SurrealDB `.so` files a 48 MiB ceiling (raised because
+release builds include `migrate-from-3x`; see `NATIVE_SIZE.md`), with the exact 2026-07-13
 optimized measurement and provenance retained in `size-budget.json`. This
 catches native growth directly even when APK compression happens to hide it.
 
