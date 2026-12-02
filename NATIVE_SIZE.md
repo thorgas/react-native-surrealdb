@@ -52,7 +52,7 @@ About 8.7 MiB (+56%) comes from SurrealDB 4.0.1 itself. Its core enables
 lindera, egg, surrealdb-diskann and the object_store/reqwest stack, and Cargo
 features cannot turn them off. The 3.x reader adds another 8.3 MiB, so it is
 opt-in (`packages/react-native-surrealdb/scripts/with-migrate-from-3x.sh`). The
-Android budget in `apps/harness-rn86/size-budget.json` is now 40 MiB.
+Android budget in `apps/harness-rn86/size-budget.json` was raised to 40 MiB, then to 48 MiB (see below).
 
 Reproduce:
 
@@ -60,6 +60,16 @@ Reproduce:
 IPHONEOS_DEPLOYMENT_TARGET=15.1 cargo build --release -p surrealdb-rn-core --target aarch64-apple-ios
 strip -x target/aarch64-apple-ios/release/libsurrealdb_rn_core.dylib
 ```
+
+## Android budget raised to 48 MiB (2026-12-02)
+
+Release binaries now include `migrate-from-3x`. The released
+`0.1.0-alpha.16.haus.20261202.1` `arm64-v8a/libsurrealdb_rn_core.so` is
+46,182,040 bytes (44.04 MiB); `x86_64` is 59,489,960 bytes. Archives:
+Android 42,973,555 bytes (alpha.14: 32,814,864), iOS 89,018,625 bytes
+(alpha.14: 66,785,695). The owner chose to raise `maxSurrealNativeBytes` in
+`apps/harness-rn86/size-budget.json` to 50,331,648 (48 MiB) instead of
+dropping the migration. The earlier 40 MiB budget predates it.
 
 ## Changes retained
 
