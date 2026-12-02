@@ -84,7 +84,7 @@ jobs:
     name: Build iOS release framework
     needs: validate
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v6
