@@ -123,7 +123,7 @@ Trimming its hard-coded optional features (lindera, egg, observability) saved on
   `connect()`. `release-candidate.yml` now wraps `ubrn:android` and `ubrn:ios`
   in `scripts/with-migrate-from-3x.sh`, so every release binary includes the
   migration (+~8 MiB per platform; Android 32.66 MiB vs 40 MiB budget).
-  Tag `0.1.0-alpha.15.haus.20261201.1`; GitHub release only, no npm publish.
+  Tag `0.1.0-alpha.15...` never published (iOS job hit the 120 min limit with the 3.x reader); `0.1.0-alpha.16.haus.20261202.1` is the release (iOS job limit 240 min). GitHub release only, no npm publish.
 
 ## Open items
 

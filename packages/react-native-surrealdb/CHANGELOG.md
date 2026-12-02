@@ -1,6 +1,8 @@
 ## Unreleased
 
-## 0.1.0-alpha.15.haus.20261201.1
+## 0.1.0-alpha.16.haus.20261202.1
+
+- Alpha.15 was tagged but never published: the iOS release build with `migrate-from-3x` exceeded the 120-minute job limit (the final crate compile takes over 40 minutes longer). The iOS release job now allows 240 minutes; alpha.16 carries the same content.
 
 - **Release binaries now include `migrate-from-3x`.** The **Build release candidate** workflow builds the iOS and Android native archives with the feature (about +8 MiB per platform), so 3.x SurrealKV stores migrate on first `connect()`. Alpha.14 shipped without it and fails on 3.x stores. No JavaScript or ABI change; embedded SurrealDB stays 4.0.1.
 
