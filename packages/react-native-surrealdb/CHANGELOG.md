@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 0.1.0-alpha.18.haus.20261230.1
+
+- Upgrade the embedded engine from SurrealDB 4.0.1 to 4.1.6. Rebuild the native app
+  for this release. The Android and iOS archives retain the pinned 3.2.4 reader
+  for first-open migration of 3.x stores. Back up existing stores before upgrading.
+  Downgrading a store opened by 4.1.6 has not been verified.
+
 ## 0.1.0-alpha.16.haus.20261202.1
 
 - Alpha.15 was tagged but never published: the iOS release build with `migrate-from-3x` exceeded the 120-minute job limit (the final crate compile takes over 40 minutes longer). The iOS release job now allows 240 minutes; alpha.16 carries the same content.
