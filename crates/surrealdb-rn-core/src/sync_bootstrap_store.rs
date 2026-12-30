@@ -1790,12 +1790,14 @@ mod tests {
                     .await
                     .unwrap();
                 let client = db.client().await.unwrap();
+                // SurrealDB 4.1 waits for open snapshots before changing schema.
+                // Create the empty tables first so both writers can race on the
+                // absent fence without either waiting on the other's snapshot.
+                client.query(SCHEMA).await.unwrap().check().unwrap();
                 let a = client.clone().begin().await.unwrap();
                 let b = client.begin().await.unwrap();
                 assert_eq!(read_fence(&a, key).await.unwrap(), None);
                 assert_eq!(read_fence(&b, key).await.unwrap(), None);
-                // Snapshot/absence is captured BEFORE explicit begin defines stage schema.
-                a.query(SCHEMA).await.unwrap().check().unwrap();
                 let (_, _, context, _) = wire("fence");
                 fence_first_barrier(&a, key, &context).await.unwrap();
                 write_fence(&a, key, "1:a".into()).await.unwrap();
