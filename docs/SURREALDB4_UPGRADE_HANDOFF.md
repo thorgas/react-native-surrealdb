@@ -145,3 +145,22 @@ pnpm --filter react-native-surrealdb test
 ```
 
 Disk: Rust `target/` for this worktree is ~7 GB; keep >= 20 GB free before building.
+
+## Alpha.18 candidate (2026-12-30)
+
+The public SDK moves from 4.0.1 (alpha.16) to 4.1.6. Both release builds
+still enable `migrate-from-3x` with the pinned 3.2.4 reader. The previous
+iOS and Android results above cover earlier engines only.
+
+Run the migration suite and the separate 4.0.1 upgrade check from the repo
+root. Set `SURREAL_401_CLI` to an absolute path. The latter test uses the CLI
+to create a temporary synthetic store, reads it with the new SDK, writes a
+second record, closes the database and verifies both records after reopening.
+
+```sh
+cargo test --locked -p surrealdb-rn-core --features migrate-from-3x migrate_3x
+SURREAL_401_CLI=/path/to/4.0.1/surreal-db cargo test --locked -p surrealdb-rn-core --features migrate-from-3x alpha16_store -- --ignored
+```
+
+Check the published archive hashes and repeat device acceptance before app
+rollout. Use copies for upgrade tests and retain a backup for rollback.

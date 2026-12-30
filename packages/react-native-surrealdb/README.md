@@ -117,14 +117,14 @@ select a namespace/database and authenticate with root or database credentials.
 
 ### Upgrading stores written by SurrealDB 3.x
 
-The embedded engine is SurrealDB 4.0.1. SurrealDB 4 cannot open a
+The embedded engine is SurrealDB 4.1.6. SurrealDB 4 cannot open a
 `surrealkv://` directory written by 3.x. Without migration support, `connect()`
 to such a directory fails with a `Database` error that mentions
 `SURREAL_EXPERIMENTAL_UPGRADE_FROM_3X`, and the data is left unchanged.
 
 Migration support bundles a copy of the SurrealDB 3.2.4 engine (the "3.x
 reader") that is used only to export old stores. It adds roughly 8 MiB to the
-native library per platform. Release binaries (0.1.0-alpha.15 and later) include
+native library per platform. Release binaries (0.1.0-alpha.16 and later) include
 it, so no rebuild is needed. Local or custom builds leave it out by default; to
 include it, rebuild the native libraries with it:
 

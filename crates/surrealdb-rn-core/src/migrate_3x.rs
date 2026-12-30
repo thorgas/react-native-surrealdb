@@ -386,6 +386,64 @@ mod tests {
         .await
     }
 
+    #[tokio::test]
+    #[ignore = "requires SURREAL_401_CLI pointing to the SurrealDB 4.0.1 executable"]
+    async fn alpha16_store_accepts_writes_and_reopens() {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+
+        let cli = std::env::var_os("SURREAL_401_CLI").unwrap();
+        let version = Command::new(&cli).arg("version").output().unwrap();
+        assert!(version.status.success());
+        assert_eq!(
+            String::from_utf8_lossy(&version.stdout)
+                .split_whitespace()
+                .next(),
+            Some("4.0.1")
+        );
+        let directory = temp_dir::TempDir::new().unwrap();
+        let store = directory.path().join("app.db");
+        let mut seed = Command::new(cli)
+            .current_dir(directory.path())
+            .args([
+                "sql",
+                "--namespace",
+                "app",
+                "--database",
+                "app",
+                "--endpoint",
+            ])
+            .arg(format!("surrealkv://{}", store.display()))
+            .stdin(Stdio::piped())
+            .spawn()
+            .unwrap();
+        writeln!(
+            seed.stdin.take().unwrap(),
+            "CREATE item:old SET name = 'before';"
+        )
+        .unwrap();
+        assert!(seed.wait().unwrap().success());
+
+        let db = open_v4(&store).await.unwrap();
+        let rows = db
+            .query(
+                "RETURN item:old.name; CREATE item:new SET name = 'after'".into(),
+                None,
+            )
+            .await
+            .unwrap();
+        assert_eq!(rows[0].value_json, r#""before""#);
+        db.close().await.unwrap();
+
+        let db = open_v4(&store).await.unwrap();
+        let rows = db
+            .query("SELECT VALUE name FROM item ORDER BY name".into(), None)
+            .await
+            .unwrap();
+        assert_eq!(rows[0].value_json, r#"["after","before"]"#);
+        db.close().await.unwrap();
+    }
+
     const SEED: &str = "
         DEFINE TABLE item SCHEMAFULL;
         DEFINE FIELD name ON item TYPE string;
