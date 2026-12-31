@@ -83,7 +83,8 @@ jobs:
   ios-native:
     name: iOS native framework
     runs-on: macos-latest
-    timeout-minutes: 60
+    # Cold SurrealDB 4.1 builds compile device and simulator targets sequentially.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v6
