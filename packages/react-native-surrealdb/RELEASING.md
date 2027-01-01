@@ -8,6 +8,7 @@ workflows.
 
 | Package version | GitHub release              | npm tag  | Purpose                                                         |
 | --------------- | --------------------------- | -------- | --------------------------------------------------------------- |
+| `0.1.0-alpha.19` | Prerelease                 | `next`   | First public npm release with SurrealDB 4.1.6 |
 | `0.1.0-alpha.3` | Prerelease                  | `next`   | Fix clean iOS TurboModule registration for local sync testing |
 | `0.1.0-alpha.2` | Prerelease                  | `next`   | Test the experimental sync client in consuming apps |
 | `0.1.0-alpha.1` | Prerelease                  | `next`   | Embedded SurrealDB and native bindings before sync |
@@ -87,7 +88,24 @@ app acceptance, iOS execution, startup measurements and release delivery.
 
 Update the package and Rust crate versions together. For a prerelease, retain
 `publishConfig.tag: "next"`; for a stable version, change it to `"latest"`.
-Update the changelog and lockfiles, then commit the version change.
+Update the changelog, the lockfiles and the compatibility table in the root
+`README.md`, then commit the version change. Public versions have no private
+suffix such as `.haus`; use the next plain SemVer version.
+
+The **Upstream SurrealDB bump** workflow does this every day when crates.io has a
+newer stable SurrealDB: it opens a pull request from `deps/surrealdb-<version>`
+and starts CI on it. It needs the repository setting **Actions > General > Allow
+GitHub Actions to create and approve pull requests**. A closed pull request is
+not reopened for the same SurrealDB version. To prepare the same change locally:
+
+```sh
+node scripts/bump-surrealdb.mjs check
+node scripts/bump-surrealdb.mjs apply <x.y.z>
+cargo update --workspace
+```
+
+Then replace `LICENSE-SURREALDB-BSL-1.1` with the `LICENSE` file of the new
+`surrealdb` crate. The workflow never tags or publishes.
 
 Before tagging, run the checks that do not regenerate native output:
 
