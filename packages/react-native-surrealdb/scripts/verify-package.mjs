@@ -55,6 +55,8 @@ for (const path of [
   "README.md",
   "LICENSE",
   "LICENSE-APACHE-2.0",
+  "LICENSE-SURREALDB-BSL-1.1",
+  "LICENSE-SURREALDB-3X-READER-BSL-1.1",
   "THIRD_PARTY_NOTICES.md",
   "CHANGELOG.md",
   "Surrealdb.podspec",

@@ -4,6 +4,35 @@ The original code in this repository is MIT-licensed. Third-party dependencies,
 generated integration files, adapted benchmark workloads, and development tools
 remain under their respective licenses.
 
+## Embedded SurrealDB engine (Business Source License 1.1)
+
+The native iOS and Android libraries contain the SurrealDB 4.x engine: the
+`surrealdb` and `surrealdb-core` crates and their companion `surrealdb-*` crates
+published by SurrealDB Ltd. Release binaries also contain the SurrealDB 3.2.4
+engine, which is used only to read 3.x stores during migration.
+
+SurrealDB is (c) SurrealDB Limited and licensed under the **Business Source
+License 1.1 (BSL 1.1)**, which is not an open source license. The MIT license of
+this project does not apply to it. Complete license texts:
+
+- [`LICENSE-SURREALDB-BSL-1.1`](./packages/react-native-surrealdb/LICENSE-SURREALDB-BSL-1.1) for the
+  embedded 4.x engine; and
+- [`LICENSE-SURREALDB-3X-READER-BSL-1.1`](./packages/react-native-surrealdb/LICENSE-SURREALDB-3X-READER-BSL-1.1)
+  for the 3.2.4 migration reader.
+
+Its Additional Use Grant permits production use, provided that you **do not use
+SurrealDB as a Database Service**. The license defines that as any product,
+service, platform, or commercial offering in which SurrealDB provides database
+functionality to third parties, other than your direct employees or contractors
+working on your behalf, that enables those third parties to create, manage, or
+control schemas or tables. Other uses need a commercial license from SurrealDB
+Ltd.; see <https://surrealdb.com/legal>.
+
+Each SurrealDB version changes to the Apache License 2.0 on the Change Date
+stated in its license text, or four years after that version was first publicly
+distributed, whichever comes first. This summary is not legal advice; the license
+texts govern.
+
 ## Temporarily copied sync runtime
 
 `crates/surrealdb-sync-protocol` and `crates/surrealdb-sync-client` were copied from
