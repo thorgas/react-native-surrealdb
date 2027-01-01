@@ -1,5 +1,15 @@
 ## Unreleased
 
+## 0.1.0-alpha.19
+
+- First public npm release since alpha.1. The native API and the embedded
+  SurrealDB 4.1.6 are unchanged from alpha.18. Releases no longer use the private
+  `.haus` version suffix.
+- Document that the embedded SurrealDB engine is licensed under BSL 1.1, which
+  does not permit offering it as a Database Service, and ship both license texts.
+- The migration device test now covers 3.2.4 and 4.0.1 stores opened by the
+  current engine.
+
 ## 0.1.0-alpha.18.haus.20261230.1
 
 - Upgrade the embedded engine from SurrealDB 4.0.1 to 4.1.6. Rebuild the native app

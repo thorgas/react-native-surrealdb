@@ -5473,7 +5473,7 @@ dependencies = [
 
 [[package]]
 name = "surrealdb-rn-core"
-version = "0.1.0-alpha.18.haus.20261230.1"
+version = "0.1.0-alpha.19"
 dependencies = [
  "base64 0.22.1",
  "fs2",

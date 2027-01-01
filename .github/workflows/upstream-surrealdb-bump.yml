@@ -1,0 +1,106 @@
+name: Upstream SurrealDB bump
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-surrealdb-bump
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 22
+  RUST_VERSION: 1.96.1
+
+jobs:
+  bump:
+    name: Propose the newest stable SurrealDB
+    if: github.repository == 'thorgas/react-native-surrealdb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write # start CI on the new branch
+      contents: write # push the bump branch
+      # Also needs the repository setting "Allow GitHub Actions to create and
+      # approve pull requests".
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Test the bump script
+        run: node --test scripts/bump-surrealdb.test.mjs
+      - id: check
+        name: Compare the pin with crates.io
+        run: node scripts/bump-surrealdb.mjs check | tee -a "$GITHUB_OUTPUT"
+      - id: existing
+        name: Look for an earlier proposal
+        if: steps.check.outputs.newer == 'true'
+        env:
+          BRANCH: deps/surrealdb-${{ steps.check.outputs.latest }}
+        run: |
+          # A closed pull request counts too, so a declined bump is not reopened daily.
+          count=$(gh pr list --head "$BRANCH" --state all --json number --jq length)
+          echo "count=$count" | tee -a "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.existing.outputs.count == '0'
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - id: apply
+        name: Update manifests, lockfile, license and docs
+        if: steps.existing.outputs.count == '0'
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          node scripts/bump-surrealdb.mjs apply "$LATEST" | tee -a "$GITHUB_OUTPUT"
+          cargo update --workspace
+          # Fails unless the lockfile resolved exactly the requested engine.
+          manifest=$(cargo metadata --format-version 1 --locked | jq -er --arg version "$LATEST" \
+            '.packages[] | select(.name == "surrealdb" and .version == $version) | .manifest_path')
+          cp "$(dirname "$manifest")/LICENSE" \
+            packages/react-native-surrealdb/LICENSE-SURREALDB-BSL-1.1
+          node --test scripts/bump-surrealdb.test.mjs
+          git diff --stat
+      - name: Open the pull request
+        if: steps.existing.outputs.count == '0'
+        env:
+          BRANCH: ${{ steps.existing.outputs.branch }}
+          CURRENT: ${{ steps.check.outputs.current }}
+          LATEST: ${{ steps.check.outputs.latest }}
+          VERSION: ${{ steps.apply.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "feat: upgrade embedded SurrealDB to $LATEST for $VERSION"
+          # Only this workflow writes the branch; replace a leftover without a PR.
+          git push --force origin "$BRANCH"
+          cat > "$RUNNER_TEMP/body.md" <<EOF
+          Upgrades the embedded SurrealDB engine from $CURRENT to [$LATEST](https://crates.io/crates/surrealdb/$LATEST) and prepares \`$VERSION\`.
+
+          Before merging:
+
+          - [ ] Read the [SurrealDB release notes](https://surrealdb.com/releases), especially for storage changes or a new major version.
+          - [ ] Check the license diff: terms and Change Date can differ per version.
+          - [ ] Run \`cargo test --workspace --all-features\`; CI does not run the Rust tests.
+          - [ ] Run the migration device test for iOS and Android (\`apps/harness-rn86/README.md\`).
+
+          Merging does not publish. Tag \`$VERSION\` to build a release.
+          EOF
+          gh pr create --base main --head "$BRANCH" \
+            --title "Upgrade embedded SurrealDB to $LATEST" \
+            --body-file "$RUNNER_TEMP/body.md"
+          # Pull requests opened with GITHUB_TOKEN do not start workflows.
+          gh workflow run react-native-compatibility.yml --ref "$BRANCH"
+          gh workflow run native-size.yml --ref "$BRANCH"
