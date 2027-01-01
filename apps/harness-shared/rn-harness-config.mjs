@@ -40,7 +40,7 @@ export function createHarnessConfig({
         name: "ios",
         device: appleSimulator(
           process.env.SURREALDB_IOS_SIMULATOR_NAME ?? "iPhone 17 Pro",
-          "26.1",
+          process.env.SURREALDB_IOS_SIMULATOR_OS ?? "26.1",
         ),
         bundleId: iosBundleId,
       }),

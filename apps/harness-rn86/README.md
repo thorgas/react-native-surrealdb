@@ -74,17 +74,26 @@ pnpm --filter surrealdb-harness-rn86 run e2e:sync-restart:ios
 pnpm --filter surrealdb-harness-rn86 run e2e:sync-restart:android
 ```
 
-The permanent cross-version fixture builds the historical `020269a` revision
-with its exact SurrealDB `3.2.4` pin, seeds the app-private database, replaces
-only the native runtime with the current exact `4.0.1` build, reinstalls without
-clearing application data, and verifies the existing restart assertions. The
-reopen exercises the `migrate-from-3x` export/import path, because SurrealDB 4
-refuses to open SurrealKV data written by 3.x:
+The permanent cross-version fixture builds a historical revision with an exact
+SurrealDB pin, seeds the app-private database, replaces only the native runtime
+with the current build, reinstalls without clearing application data, and
+verifies the existing restart assertions. The default seed is `3.2.4` (revision
+`020269a`); its reopen exercises the `migrate-from-3x` export/import path, because
+SurrealDB 4 refuses to open SurrealKV data written by 3.x. Pass `4.0.1` (revision
+`ee8027d`, alpha.16) to check the in-place upgrade instead:
 
 ```sh
 pnpm --filter surrealdb-harness-rn86 run e2e:surrealkv-migration:ios
 pnpm --filter surrealdb-harness-rn86 run e2e:surrealkv-migration:android
+pnpm --filter surrealdb-harness-rn86 run e2e:surrealkv-migration:ios 4.0.1
 ```
+
+To skip the Rust builds, point `SURREALDB_SEED_NATIVE_ROOT` and
+`SURREALDB_CURRENT_NATIVE_ROOT` at directories laid out like
+`packages/react-native-surrealdb` that hold unpacked release archives. The script
+checks which engine each library embeds. Select a simulator with
+`SURREALDB_IOS_UDID`, `SURREALDB_IOS_SIMULATOR_NAME` and
+`SURREALDB_IOS_SIMULATOR_OS`.
 
 The first run needs a frozen install and full historical Rust builds in a
 temporary detached worktree. The runner removes that worktree and restores the
