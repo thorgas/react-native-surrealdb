@@ -84,6 +84,31 @@ testing before making a separate, approval-gated npm publication. See the
 [release guide](./packages/react-native-surrealdb/RELEASING.md) for versioning,
 candidate tags, trusted publishing, provenance, and stable promotion.
 
+## SurrealDB compatibility
+
+Each release embeds one exact SurrealDB engine. "Migrates 3.x stores" means that
+the release binaries can convert a `surrealkv://` store written by SurrealDB 3.x
+on first open.
+
+<!-- surrealdb-compatibility -->
+
+| react-native-surrealdb | Embedded SurrealDB | Migrates 3.x stores |
+| ---------------------- | ------------------ | ------------------- |
+| `0.1.0-alpha.19` | 4.1.6 | Yes |
+| `0.1.0-alpha.18.haus.20261230.1` | 4.1.6 | Yes |
+| `0.1.0-alpha.16.haus.20261202.1` | 4.0.1 | Yes |
+| `0.1.0-alpha.14.haus.20261116.1` | 4.0.1 | No |
+| `0.1.0-alpha.2`, `0.1.0-alpha.3` | 3.2.4 | Not needed |
+| `0.1.0-alpha.0` | 3.2.1 | Not needed |
+
+A [daily workflow](./.github/workflows/upstream-surrealdb-bump.yml) proposes an
+update when a newer stable SurrealDB is published. Back up existing stores before
+upgrading. Downgrading a store is not supported.
+
+The embedded engine is licensed under the Business Source License 1.1, not MIT.
+You may not use it to offer a Database Service. See
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
 ## Current limitations
 
 - SurrealKV support remains experimental.

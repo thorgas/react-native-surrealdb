@@ -164,3 +164,19 @@ SURREAL_401_CLI=/path/to/4.0.1/surreal-db cargo test --locked -p surrealdb-rn-co
 
 Check the published archive hashes and repeat device acceptance before app
 rollout. Use copies for upgrade tests and retain a backup for rollback.
+
+## Alpha.19 public release (2027-01-01)
+
+Branch `release/0.1.0-alpha.19` from `main` at `5bb96fe`. The engine and native API
+are those of alpha.18. It adds the BSL 1.1 notice and license texts, the daily
+upstream bump workflow, and a migration device test with selectable seed engine.
+
+Acceptance against 4.1.6:
+
+- Host: the five `migrate_3x` tests, and `alpha16_store` with the 4.0.1 CLI, pass.
+- Android emulator (`Pixel_9`, API 36, arm64): 3.2.4 -> 4.1.6 and 4.0.1 -> 4.1.6
+  pass. Each run seeded a store, updated the app in place and reopened the data
+  in a new process. The RN 0.86 CI debug host carried the published alpha.14
+  (private, 3.2.4), alpha.16 (4.0.1) and alpha.18 (4.1.6) libraries.
+- iOS simulator: run on a GitHub macOS runner because the development Mac had too
+  little free disk. The result is recorded in the alpha.19 pull request.

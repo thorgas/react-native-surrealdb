@@ -1,6 +1,6 @@
 {
   "name": "react-native-surrealdb",
-  "version": "0.1.0-alpha.18.haus.20261230.1",
+  "version": "0.1.0-alpha.19",
   "description": "Embedded and remote SurrealDB for React Native",
   "keywords": [
     "react-native",
@@ -34,6 +34,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "LICENSE-APACHE-2.0",
+    "LICENSE-SURREALDB-BSL-1.1",
+    "LICENSE-SURREALDB-3X-READER-BSL-1.1",
     "THIRD_PARTY_NOTICES.md",
     "RELEASING.md",
     "!ios/build",
